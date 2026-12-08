@@ -65,3 +65,10 @@ test("úvodní HTML má ověřovací značky Seznamu a Googlu v hlavičce", asyn
   expect(head).toContain('<meta name="seznam-wmt" content="ShB4nDb6AEyn2MP1A8LdrapSIgn9KYKQ"');
   expect(head).toContain('<meta name="google-site-verification" content="aaMHtPCvfHmWkj8NtAzXgA32i6dDhTEyxg4atZH8368"');
 });
+
+test("ověřovací soubor Seznam Webmasteru je veřejný a obsahuje kód", async ({ request }) => {
+  const code = "ldGBCsML1zo2BUSIFGNRjCdSiqR5y8V9";
+  const response = await request.get(`/seznam-wmt-${code}.txt`);
+  expect(response.status()).toBe(200);
+  expect((await response.text()).trim()).toBe(code);
+});
